@@ -13,16 +13,34 @@ Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .N
 ## Estructura del repo
 
 ```
-/src
-  /frontend        → App Angular
-  /backend
-    /API           → Controllers, endpoints
-    /Application   → Casos de uso, DTOs
-    /Domain        → Entidades, lógica de negocio
-    /Infrastructure → Repositorios, EF Core, servicios externos
-/tests
-  /backend.Tests
-  /frontend (specs junto a cada componente)
+  POSIxoraSoft/
+├── POSIxoraSoft.slnx              → solución, 1 solo proyecto
+├── POSIxoraSoft/
+│   ├── POSIxoraSoft.csproj        → .NET Framework 4.8, WinExe, AnyCPU (formato clásico, no SDK)
+│   ├── App.config                 → solo supportedRuntime v4.8
+│   ├── Program.cs                 → Main; arranca `HistorialVentas`
+│   ├── Properties/                → AssemblyInfo, Resources, Settings
+│   ├── view/                      → diseño de los diferentes WinForms que visualiza el usuario (código + .Designer.cs)
+│   ├── model/                     → Diseño de las diferentes interfaces que permita conectar a la bases de datos (.gitkeep)
+│   ├── services/                  → Logica de negocio (.gitkeep)
+│   ├── DTO/                       → Objeto simples para transferir informacion
+│   ├── repositories/              → logica sql
+│   ├── exception/                 → manejo de excepciones
+│	├── logging/                   → Configuración y utilidades de logging
+│	├── thread/                    → Configuración de las diferentes hilos y rutinas que necesarias dentro del programa
+│   └── email/                     → Configuración y utilidades de email
+├── contexto/                      → contexto del proyecto
+│   ├── LLMS.txt                   → alcance y requerimientos
+│   └── Documentos/                → manuales, .docx, .sql, .drawio, diagramas ERD
+├── data/POS.fdb                   → base Firebird 5.0.4 (2.8 MB)
+├── test/insert ligeros.sql        → script DML de ejemplo (tabla ROL)
+├── docker-compose.yml             → Firebird 5.0.4, puerto 3050, volumen ./data
+├── Screenshots/SS08.PNG           → aqui se coloca un ejemplo del diseño que va visualizar el usuario
+├── skill/                         → 3 skills instaladas para varios agentes
+├── .agents/skills.json
+├── AGENTS.md
+├── README.md
+└── memoria/                       → notas de sesión (ignorada por Git)
 ```
 
 ## Cómo correr el proyecto
@@ -31,7 +49,6 @@ Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .N
 # Desktop
 cd src/backend/API
 dotnet run
-
 ```
 
 ## Cómo correr las pruebas
@@ -73,6 +90,7 @@ dotnet test
 
 ## Memoria y sesiones
 
+- **Estas reglas aplican a cualquier IA o agente** que trabaje en este repositorio, sin importar la herramienta (OpenCode, Claude, Gemini, Copilot, Cursor, Codex, Cline, Windsurf, etc.).
 - Al iniciar una sesión de trabajo, leer `memoria/MEMORY.md` y, si aplica, las notas recientes en `memoria/sesiones/`.
 - Al finalizar una sesión relevante o cuando el usuario lo solicite, guardar un resumen en `memoria/sesiones/YYYY-MM-DD_<tema>.md` y mantener actualizado `memoria/MEMORY.md` (arquitectura vigente, decisiones técnicas, enlaces a las últimas sesiones y próximos pasos).
 - La carpeta `memoria/` está excluida del control de versiones en `.gitignore` (`**/memoria/`).

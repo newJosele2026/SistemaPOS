@@ -34,11 +34,58 @@ Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .N
 - Permitir que el admin pueda manejar las diferente pantallas del sistema POS (v2).
 - Corrección de errores y mejoras en la interfaz de usuario (v2).
 
-#Estructura
+## Estructura
+```
+  POSIxoraSoft/
+├── POSIxoraSoft.slnx              → solución, 1 solo proyecto
+├── POSIxoraSoft/
+│   ├── POSIxoraSoft.csproj        → .NET Framework 4.8, WinExe, AnyCPU (formato clásico, no SDK)
+│   ├── App.config                 → solo supportedRuntime v4.8
+│   ├── Program.cs                 → Main; arranca `HistorialVentas`
+│   ├── Properties/                → AssemblyInfo, Resources, Settings
+│   ├── view/                      → diseño de los diferentes WinForms que visualiza el usuario (código + .Designer.cs)
+│   ├── model/                     → Diseño de las diferentes interfaces que permita conectar a la bases de datos (.gitkeep)
+│   ├── services/                  → Logica de negocio (.gitkeep)
+│   ├── DTO/                       → Objeto simples para transferir informacion
+│   ├── repositories/              → logica sql
+│   ├── exception/                 → manejo de excepciones
+│	├── logging/                   → Configuración y utilidades de logging
+│	├── thread/                    → Configuración de las diferentes hilos y rutinas que necesarias dentro del programa
+│   └── email/                     → Configuración y utilidades de email
+├── contexto/                      → contexto del proyecto
+│   ├── LLMS.txt                   → alcance y requerimientos
+│   └── Documentos/                → manuales, .docx, .sql, .drawio, diagramas ERD
+├── data/POS.fdb                   → base Firebird 5.0.4 (2.8 MB)
+├── test/insert ligeros.sql        → script DML de ejemplo (tabla ROL)
+├── docker-compose.yml             → Firebird 5.0.4, puerto 3050, volumen ./data
+├── Screenshots/SS08.PNG           → aqui se coloca un ejemplo del diseño que va visualizar el usuario
+├── skill/                         → 3 skills instaladas para varios agentes
+├── .agents/skills.json
+├── AGENTS.md
+├── README.md
+└── memoria/                       → notas de sesión (ignorada por Git)
+```
+## requerimientos
+
+### requerimientos de software
+- sistema operativo minimos
+	- windows 7 32 (bits)
+	- windows 7 64 (bits)
+	- windows 8 32 (bits)
+	- windows 8 64 (bits)
+	- windows 10 32 (bits)
+	- windows 10 64 (bits)
+	- windows 11 64 (bits)
+### requerimientos de hardware
+Processor 	1 GHz
+RAM 		512 MB
+Minimum disk space (32-bit) 	8 GB
+Minimum disk space (64-bit) 	8 GB
 
 ## Evolución
-En caso de exito evolucionarlo .net 3.0 para pasarlos a multiplataformas y no solo quedarse en Windows pero además. Debería permitir instalarse en Otras plataformas diferentes a windows como mac y las principales distribuciones de linux y tratar de mejorarlo para que funcione en negocios tipicos de Colombia.
+En caso de exito evolucionarlo .net core 3.1 para pasarlos a multiplataformas y no solo quedarse en Windows pero además. Debería permitir instalarse en Otras plataformas diferentes a windows como mac y las principales distribuciones de linux y tratar de mejorarlo para que funcione en negocios tipicos de Colombia.
 
+## historico de comandos
 git branch -M main
 git remote add origin git@github.com:newJosele2026/SistemaPOS.git
 git push -u origin main
