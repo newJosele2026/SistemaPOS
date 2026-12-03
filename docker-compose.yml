@@ -1,0 +1,15 @@
+services:
+  firebird:
+    image: firebirdsql/firebird:5.0.4
+    container_name: firebird-POSIxoraSoft-db
+    restart: always
+    environment:
+      - FIREBIRD_ROOT_PASSWORD=L4M4Z0RC4
+      - FIREBIRD_USER=dev_pos
+      - FIREBIRD_PASSWORD=Root02122026!
+      - FIREBIRD_DATABASE=POS.fdb
+      - FIREBIRD_DATABASE_DEFAULT_CHARSET=UTF8
+    ports:
+      - "3050:3050"
+    volumes:
+      - ./data:/var/lib/firebird/data

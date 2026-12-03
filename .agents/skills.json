@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": "skill/.agents/skills",
+      "include_only": [
+        "dotnet-framework-4.8-expert",
+        "impeccable",
+        "sql-optimization",
+		"desktop-ui-design"
+      ]
+    }
+  ]
+}

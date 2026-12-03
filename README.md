@@ -1,7 +1,9 @@
-# Versión 0.0.3
+# POSIxoraSoft Versión 0.0.4
 Sistema POS para parqueadero inicialmente hecho .Net 4.8 y Windows Forms.  
 
 El objetivo principal de este proyecto es ofrecer un sistema POS que ayude a las parqueaderos de Colombia al menos que posea 10 puestos.
+
+Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .NET Framework 4.8 y Windows Forms, diseñado para optimizar, agilizar y automatizar la gestión operativa, tarifaria y administrativa de parqueaderos en Colombia con una capacidad de al menos 10 puestos. El sistema busca resolver la problemática de control manual en patios de estacionamiento, liquidación de tiempos y tarifas, cobro de servicios adicionales (custodia de cascos y venta de artículos), administración de convenios/mensualidades, cuadres de caja y copias de seguridad de datos, minimizando pérdidas económicas, demoras en el servicio y garantizando un control integral del negocio.
 
 ## Alcance, funciones y tareas pendientes
 - Debe permitir registrar otras ventas como por ejemplo registro de cascos y artículos.
@@ -31,6 +33,8 @@ El objetivo principal de este proyecto es ofrecer un sistema POS que ayude a las
 - Registrar la información en un sistema en la nube (v3).
 - Permitir que el admin pueda manejar las diferente pantallas del sistema POS (v2).
 - Corrección de errores y mejoras en la interfaz de usuario (v2).
+
+#Estructura
 
 ## Evolución
 En caso de exito evolucionarlo .net 3.0 para pasarlos a multiplataformas y no solo quedarse en Windows pero además. Debería permitir instalarse en Otras plataformas diferentes a windows como mac y las principales distribuciones de linux y tratar de mejorarlo para que funcione en negocios tipicos de Colombia.

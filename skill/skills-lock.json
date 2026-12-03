@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "desktop-ui-design": {
+      "commit": "ffc3a8e8c0705a06cc2381cc750c98ef386c05eb",
+      "computedHash": "712b13375028198261bb92147ba90e648c27b89e52c7cf53fc904e2a7980cb55",
+      "skillPath": "skills/desktop-ui-design/SKILL.md",
+      "source": "bateau84/skills",
+      "sourceType": "github"
+    },
+    "dotnet-framework-4.8-expert": {
+      "commit": "9d73c6b06c0a9e62928765a78305bd130dd9f8fe",
+      "computedHash": "244d139f1b9cb54324550f17437c359353da5eb5352e01ecca18d7caf6c68a1d",
+      "skillPath": "skills/dotnet-framework-4.8-expert/SKILL.md",
+      "source": "jshsakura/awesome-opencode-skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "626650015b52d6cf0aa7e53d16cca0d790aab0bb",
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "sql-optimization": {
+      "commit": "248b8a4c2574212218cf6b219c9d8c6eca1eefca",
+      "computedHash": "10e2d74196b0ec10a4eb64e31d75f2fe1f2aecdf04310421c543a8a22dbdee5c",
+      "skillPath": "skills/sql-optimization/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
