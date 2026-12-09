@@ -89,3 +89,4 @@ En caso de exito evolucionarlo .net core 3.1 para pasarlos a multiplataformas y 
 git branch -M main
 git remote add origin git@github.com:newJosele2026/SistemaPOS.git
 git push -u origin main
+Install-Package FirebirdSql.Data.FirebirdClient

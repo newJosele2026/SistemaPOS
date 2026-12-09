@@ -1,4 +1,4 @@
-﻿namespace POSIxoraSoft.Presentacion
+﻿namespace POSIxoraSoft.View
 {
     partial class EditarCajero
     {

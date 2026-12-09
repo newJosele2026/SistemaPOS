@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using POSIxoraSoft.Presentacion;
+using POSIxoraSoft.View;
 
 namespace POSIxoraSoft
 {
@@ -17,7 +17,8 @@ namespace POSIxoraSoft
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new HistorialVentas());
+            //Application.Run(new Login());
+            Application.Run(new AdministrarRol());
         }
     }
 }

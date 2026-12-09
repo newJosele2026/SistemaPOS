@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -12,6 +13,8 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -33,8 +36,32 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.Firebird, Version=10.1.0.0, Culture=neutral, PublicKeyToken=42d22d092898e5f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.Firebird.10.1.0\lib\net48\EntityFramework.Firebird.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="FirebirdSql.Data.FirebirdClient, Version=10.3.4.0, Culture=neutral, PublicKeyToken=3750abcc3150b00c, processorArchitecture=MSIL">
+      <HintPath>..\packages\FirebirdSql.Data.FirebirdClient.10.3.4\lib\net48\FirebirdSql.Data.FirebirdClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.8\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -46,93 +73,102 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Presentacion\AdministrarCategoriaModelo.cs">
+    <Compile Include="repositories\interface\IRolRepository.cs" />
+    <Compile Include="model\POSIxoraSoftContext.cs" />
+    <Compile Include="repositories\RolRepository.cs" />
+    <Compile Include="view\AdministrarCategoriaModelo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\AdministrarCategoriaModelo.Designer.cs">
+    <Compile Include="view\AdministrarCategoriaModelo.Designer.cs">
       <DependentUpon>AdministrarCategoriaModelo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\AdministrarMarca.cs">
+    <Compile Include="view\AdministrarMarca.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\AdministrarMarca.Designer.cs">
+    <Compile Include="view\AdministrarMarca.Designer.cs">
       <DependentUpon>AdministrarMarca.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\CerrarCaja.cs">
+    <Compile Include="view\AdministrarRol.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\CerrarCaja.Designer.cs">
+    <Compile Include="view\AdministrarRol.Designer.cs">
+      <DependentUpon>AdministrarRol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="view\CerrarCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="view\CerrarCaja.Designer.cs">
       <DependentUpon>CerrarCaja.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\Configuracion.cs">
+    <Compile Include="view\Configuracion.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\Configuracion.Designer.cs">
+    <Compile Include="view\Configuracion.Designer.cs">
       <DependentUpon>Configuracion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\ContratosOConvenios.cs">
+    <Compile Include="view\ContratosOConvenios.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\ContratosOConvenios.Designer.cs">
+    <Compile Include="view\ContratosOConvenios.Designer.cs">
       <DependentUpon>ContratosOConvenios.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\EditarCajero.cs">
+    <Compile Include="view\EditarCajero.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\EditarCajero.Designer.cs">
+    <Compile Include="view\EditarCajero.Designer.cs">
       <DependentUpon>EditarCajero.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\HistorialVentas.cs">
+    <Compile Include="view\HistorialVentas.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\HistorialVentas.Designer.cs">
+    <Compile Include="view\HistorialVentas.Designer.cs">
       <DependentUpon>HistorialVentas.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\Login.cs">
+    <Compile Include="view\Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\Login.Designer.cs">
+    <Compile Include="view\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\MovimientoDelDia.cs">
+    <Compile Include="view\MovimientoDelDia.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\MovimientoDelDia.Designer.cs">
+    <Compile Include="view\MovimientoDelDia.Designer.cs">
       <DependentUpon>MovimientoDelDia.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\NuevaVenta.cs">
+    <Compile Include="view\NuevaVenta.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\NuevaVenta.Designer.cs">
+    <Compile Include="view\NuevaVenta.Designer.cs">
       <DependentUpon>NuevaVenta.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\OtrasVentas.cs">
+    <Compile Include="view\OtrasVentas.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\OtrasVentas.Designer.cs">
+    <Compile Include="view\OtrasVentas.Designer.cs">
       <DependentUpon>OtrasVentas.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Presentacion\Recibo.cs">
+    <Compile Include="view\Recibo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\Recibo.Designer.cs">
+    <Compile Include="view\Recibo.Designer.cs">
       <DependentUpon>Recibo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\ResumenDeVentas.cs">
+    <Compile Include="view\ResumenDeVentas.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\ResumenDeVentas.Designer.cs">
+    <Compile Include="view\ResumenDeVentas.Designer.cs">
       <DependentUpon>ResumenDeVentas.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\SobreNosotros.cs">
+    <Compile Include="view\SobreNosotros.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentacion\SobreNosotros.Designer.cs">
+    <Compile Include="view\SobreNosotros.Designer.cs">
       <DependentUpon>SobreNosotros.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Presentacion\Login.resx">
+    <EmbeddedResource Include="view\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -144,6 +180,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -156,14 +193,45 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-    <None Include="Business\.gitkeep" />
-    <None Include="Model\.gitkeep" />
-    <None Include="Services\.gitkeep" />
+    <None Include="email\.gitkeep" />
+    <None Include="loggin\.gitkeep" />
+    <None Include="services\.gitkeep" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Business\" />
-    <Folder Include="Model\" />
-    <Folder Include="Services\" />
+    <Folder Include="DTO\" />
+    <Folder Include="exception\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="model\AsignacionTurno.cs" />
+    <Compile Include="model\BitacoraProductos.cs" />
+    <Compile Include="model\BitacoraVehiculo.cs" />
+    <Compile Include="model\Cliente.cs" />
+    <Compile Include="model\Contrato.cs" />
+    <Compile Include="model\ContratoDetalle.cs" />
+    <Compile Include="model\Egresos.cs" />
+    <Compile Include="model\LogaudiUsuario.cs" />
+    <Compile Include="model\MarcaProducto.cs" />
+    <Compile Include="model\MarcaVehiculo.cs" />
+    <Compile Include="model\Movimiento.cs" />
+    <Compile Include="model\Productos.cs" />
+    <Compile Include="model\ProdProv.cs" />
+    <Compile Include="model\Proveedor.cs" />
+    <Compile Include="model\RegistroAsistencia.cs" />
+    <Compile Include="model\Rol.cs" />
+    <Compile Include="model\Stock.cs" />
+    <Compile Include="model\TipoVehiculo.cs" />
+    <Compile Include="model\Turno.cs" />
+    <Compile Include="model\Usuario.cs" />
+    <Compile Include="model\Vehiculo.cs" />
+    <Compile Include="model\Ventas.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
 </Project>
