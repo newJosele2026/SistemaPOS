@@ -1,13 +1,20 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla BITACORA_PRODUCTOS.</summary>
+    [Table("BITACORA_PRODUCTOS")]
     public class BitacoraProductos
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long IDBITACORAPRODUCTOS { get; set; }
-        public int IDPRODUCTOS_PRODUCTO { get; set; }
-        public long IDVENTAS_VENTAS { get; set; }
+        [ForeignKey("Productos")]
+        public virtual Productos Productos { get; set; }
+        [ForeignKey("Ventas")]
+        public virtual Ventas Ventas { get; set; }
         public double? FECHAVENTA { get; set; }
         public double? VALOR { get; set; }
         public double? TOTAL { get; set; }

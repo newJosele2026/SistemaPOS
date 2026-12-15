@@ -1,10 +1,15 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla PROVEEDOR.</summary>
+    [Table("PROVEEDOR")]
     public class Proveedor
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int IDPROVEEDOR { get; set; }
         public string NOMBRE { get; set; }
         public string IDENTIFICACION { get; set; }

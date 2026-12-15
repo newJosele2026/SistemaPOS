@@ -1,26 +1,32 @@
-using System;
-using System.Windows.Forms;
+using POSIxoraSoft.dbConfig;
+using POSIxoraSoft.DTO;
+using POSIxoraSoft.mapper;
 using POSIxoraSoft.Model;
 using POSIxoraSoft.Repositories;
+using POSIxoraSoft.services;
+using System;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace POSIxoraSoft.View
 {
     public partial class AdministrarRol : Form
     {
-        private readonly RolRepository _rolRepository;
         private int _idSeleccionado;
-
+        private DateTime _dtFechaCreacion;
+        
+        private RolServices _rolServices;
         public AdministrarRol()
         {
             InitializeComponent();
-            _rolRepository = new RolRepository();
+            _rolServices = new RolServices();
         }
 
         private void AdministrarRol_Load(object sender, EventArgs e)
         {
             ConfigurarGrid();
-            LimpiarFormulario();
             CargarRoles();
+            LimpiarFormulario();
         }
 
         private void ConfigurarGrid()
@@ -52,14 +58,6 @@ namespace POSIxoraSoft.View
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
                 ReadOnly = true
             });
-            dgvRoles.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                DataPropertyName = "BACTIVO",
-                HeaderText = "Activo",
-                Name = "colActivo",
-                Width = 60,
-                ReadOnly = true
-            });
             dgvRoles.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "DTFECHACREACION",
@@ -76,6 +74,7 @@ namespace POSIxoraSoft.View
             dgvRoles.AllowUserToAddRows = false;
             dgvRoles.AllowUserToDeleteRows = false;
             dgvRoles.RowHeadersVisible = false;
+            btnEliminar.Enabled = false;
         }
 
         private void CargarRoles()
@@ -83,34 +82,34 @@ namespace POSIxoraSoft.View
             try
             {
                 dgvRoles.DataSource = null;
-                dgvRoles.DataSource = _rolRepository.Listar();
+                var rolesDTO = _rolServices.cargarListaRol();
+                dgvRoles.DataSource = rolesDTO;
                 dgvRoles.ClearSelection();
+                btnEliminar.Enabled = false;
             }
             catch (Exception ex)
             {
-                MostrarError("Error al cargar los roles.", ex);
+                util.Util.ShowInnerException("Error al guardar el rol.", ex);
             }
         }
 
         private void dgvRoles_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvRoles.CurrentRow == null || dgvRoles.CurrentRow.DataBoundItem == null)
+            
+            if (util.Util.isNull(dgvRoles.CurrentRow) ||
+                util.Util.isNull(dgvRoles.CurrentRow.DataBoundItem))
             {
                 return;
             }
 
-            var rol = dgvRoles.CurrentRow.DataBoundItem as Rol;
-            if (rol == null)
-            {
-                return;
-            }
+            var rol = dgvRoles.CurrentRow.DataBoundItem as RolDTO;
 
             _idSeleccionado = rol.IDROL;
+            _dtFechaCreacion = rol.DTFECHACREACION;
             txtNombre.Text = rol.NOMBRE;
             txtDescripcion.Text = rol.DESCRIPCION;
-            chkActivo.Checked = rol.BACTIVO;
-            btnCambiarEstado.Text = rol.BACTIVO ? "Desactivar" : "Activar";
-            btnCambiarEstado.Enabled = true;
+            btnEliminar.Text = "Eliminar" ;
+            btnEliminar.Enabled = true;
         }
 
         private void btnNuevo_Click(object sender, EventArgs e)
@@ -122,24 +121,25 @@ namespace POSIxoraSoft.View
         {
             try
             {
-                var rol = new Rol
+                Rol rol = new Rol
                 {
                     IDROL = _idSeleccionado,
                     NOMBRE = txtNombre.Text.Trim(),
                     DESCRIPCION = string.IsNullOrWhiteSpace(txtDescripcion.Text) ? null : txtDescripcion.Text.Trim(),
-                    BACTIVO = chkActivo.Checked,
+                    BACTIVO = true,
                     DTFECHACREACION = DateTime.Now
                 };
 
                 if (_idSeleccionado == 0)
                 {
-                    int nuevoId = _rolRepository.Insertar(rol);
+                    int nuevoId = _rolServices.registrarNuevoRol(rol);
                     MessageBox.Show("Rol creado correctamente. ID: " + nuevoId, "Rol",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
-                    _rolRepository.Actualizar(rol);
+                    rol.DTFECHACREACION = _dtFechaCreacion;
+                    _rolServices.modificarRol(rol);
                     MessageBox.Show("Rol actualizado correctamente.", "Rol",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -153,11 +153,11 @@ namespace POSIxoraSoft.View
             }
             catch (Exception ex)
             {
-                MostrarError("Error al guardar el rol.", ex);
+                util.Util.ShowInnerException("Error al guardar el rol.", ex);
             }
         }
 
-        private void btnCambiarEstado_Click(object sender, EventArgs e)
+        private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (_idSeleccionado <= 0)
             {
@@ -166,8 +166,7 @@ namespace POSIxoraSoft.View
                 return;
             }
 
-            bool nuevoEstado = !chkActivo.Checked;
-            string accion = nuevoEstado ? "activar" : "desactivar";
+            string accion = "eliminar" ;
 
             var confirm = MessageBox.Show(
                 "¿Desea " + accion + " el rol seleccionado?",
@@ -182,40 +181,34 @@ namespace POSIxoraSoft.View
 
             try
             {
-                _rolRepository.CambiarEstado(_idSeleccionado, nuevoEstado);
-                MessageBox.Show("Rol " + (nuevoEstado ? "activado" : "desactivado") + " correctamente.", "Rol",
+                MessageBox.Show("Rol eliminado correctamente.", "Rol",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarFormulario();
+                _rolServices.eliminarRol(_idSeleccionado);
                 CargarRoles();
+                LimpiarFormulario();
             }
             catch (Exception ex)
             {
-                MostrarError("Error al cambiar el estado del rol.", ex);
+                util.Util.ShowInnerException("Error al guardar el rol.", ex);
             }
         }
 
         private void btnRefrescar_Click(object sender, EventArgs e)
         {
-            LimpiarFormulario();
             CargarRoles();
+            LimpiarFormulario();
         }
 
+        //Elimina lógicamente un rol, no elimina el registro de la base de datos
         private void LimpiarFormulario()
         {
             _idSeleccionado = 0;
             txtNombre.Clear();
             txtDescripcion.Clear();
-            chkActivo.Checked = true;
-            btnCambiarEstado.Text = "Desactivar";
-            btnCambiarEstado.Enabled = false;
+            btnEliminar.Text = "Eliminar";
+            btnEliminar.Enabled = false;
             dgvRoles.ClearSelection();
             txtNombre.Focus();
-        }
-
-        private static void MostrarError(string mensaje, Exception ex)
-        {
-            MessageBox.Show(mensaje + "\n\nDetalle: " + ex.Message, "Error",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

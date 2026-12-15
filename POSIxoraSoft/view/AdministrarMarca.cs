@@ -16,5 +16,10 @@ namespace POSIxoraSoft.View
         {
             InitializeComponent();
         }
+
+        private void AdministrarMarca_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

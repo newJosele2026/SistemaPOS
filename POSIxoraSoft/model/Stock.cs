@@ -1,12 +1,18 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla STOCK.</summary>
+    [Table("STOCK")]
     public class Stock
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long IDSTOCK { get; set; }
-        public int IDPRODUCTO { get; set; }
+        [ForeignKey("Productos")]
+        public virtual Productos Productos { get; set; }
         public string CODIGOSTOCK { get; set; }
         public string CODIGOBARRA { get; set; }
         public string DESCRIPCIONNOVEDAD { get; set; }

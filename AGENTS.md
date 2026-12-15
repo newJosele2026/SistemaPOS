@@ -13,30 +13,37 @@ Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .N
 ## Estructura del repo
 
 ```
-  POSIxoraSoft/
+POSIxoraSoft/
 ├── POSIxoraSoft.slnx              → solución, 1 solo proyecto
 ├── POSIxoraSoft/
 │   ├── POSIxoraSoft.csproj        → .NET Framework 4.8, WinExe, AnyCPU (formato clásico, no SDK)
-│   ├── App.config                 → solo supportedRuntime v4.8
-│   ├── Program.cs                 → Main; arranca `HistorialVentas`
+│   ├── App.config                 → configuración de runtime y conexión Firebird (connectionStrings)
+│   ├── packages.config            → paquetes NuGet (formato clásico)
+│   ├── Program.cs                 → Main; punto de entrada WinForms (actual: `AdministrarRol`)
 │   ├── Properties/                → AssemblyInfo, Resources, Settings
-│   ├── view/                      → diseño de los diferentes WinForms que visualiza el usuario (código + .Designer.cs)
-│   ├── model/                     → Diseño de las diferentes interfaces que permita conectar a la bases de datos (.gitkeep)
-│   ├── services/                  → Logica de negocio (.gitkeep)
-│   ├── DTO/                       → Objeto simples para transferir informacion
-│   ├── repositories/              → logica sql
+│   ├── view/                      → WinForms (código + .Designer.cs + .resx)
+│   ├── model/                     → entidades POCO y contexto EF (`POSIxoraSoftContext`)
+│   ├── DTO/                       → objetos de transferencia (ej. `RolDTO.cs`)
+│   ├── mapper/                    → mapeos entre DTO y modelo
+│   ├── repositories/              → acceso a datos (ADO.NET / EF)
+│   │   └── interface/             → contratos de repositorio
+│   ├── services/                  → lógica de negocio
+│   ├── config/                    → configuración de BD (`DbConfig.cs`)
+│   ├── util/                      → utilidades comunes (`Util.cs`)
 │   ├── exception/                 → manejo de excepciones
-│	├── logging/                   → Configuración y utilidades de logging
-│	├── thread/                    → Configuración de las diferentes hilos y rutinas que necesarias dentro del programa
-│   └── email/                     → Configuración y utilidades de email
+│   ├── loggin/                    → logging (nombre actual en repo; pendiente normalizar a `logging/`)
+│   ├── thread/                    → hilos/rutinas
+│   └── email/                     → utilidades de correo
 ├── contexto/                      → contexto del proyecto
 │   ├── LLMS.txt                   → alcance y requerimientos
 │   └── Documentos/                → manuales, .docx, .sql, .drawio, diagramas ERD
-├── data/POS.fdb                   → base Firebird 5.0.4 (2.8 MB)
-├── test/insert ligeros.sql        → script DML de ejemplo (tabla ROL)
+├── data/
+│   └── POS.fdb                    → base Firebird 5.0.4
+├── test/
+│   └── insert ligeros.sql         → script DML de ejemplo (tabla ROL)
 ├── docker-compose.yml             → Firebird 5.0.4, puerto 3050, volumen ./data
-├── Screenshots/SS08.PNG           → aqui se coloca un ejemplo del diseño que va visualizar el usuario
-├── skill/                         → 3 skills instaladas para varios agentes
+├── Screenshots/                   → capturas de referencia UI
+├── skill/                         → skills instaladas para agentes
 ├── .agents/skills.json
 ├── AGENTS.md
 ├── README.md

@@ -1,13 +1,15 @@
+using POSIxoraSoft.Model;
 using System.Collections.Generic;
 
 namespace POSIxoraSoft.Interface
 {
         public interface IRolRepository
     {
-        List<Rol> ObtenerTodos();
-        Rol ObtenerPorId(int id);
-        void Insertar(Rol rol);
-        void Actualizar(Rol rol);
-        void Eliminar(int id);
+        Rol obtenerPorId(int id);
+        List<Rol> obtenerActivos();
+        int guardar(Rol rol);
+        void actualizar(Rol rol);
+        void eliminacionLogica(int id);
+        
     }
 }

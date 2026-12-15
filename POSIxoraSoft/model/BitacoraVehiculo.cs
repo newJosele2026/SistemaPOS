@@ -1,13 +1,20 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla BITACORA_VEHICULO.</summary>
+    [Table("BITACORA_VEHICULO")]
     public class BitacoraVehiculo
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long IDBITACORAVEHICULO { get; set; }
-        public long IDVEHICULO_VEHICULO { get; set; }
-        public long IDVENTAS_VENTAS { get; set; }
+        [ForeignKey("Vehiculo")]
+        public virtual Vehiculo Vehiculo { get; set; }
+        [ForeignKey("Ventas")]
+        public virtual Ventas Ventas { get; set; }
         public string HORAINICIO { get; set; }
         public string HORAFIN { get; set; }
         public DateTime? FECHAINICIO { get; set; }

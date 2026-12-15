@@ -1,10 +1,15 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla TIPO_VEHICULO.</summary>
+    [Table("TIPO_VEHICULO")]
     public class TipoVehiculo
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int IDTIPO_VEHICULO { get; set; }
         public string CODTIPO_VEHICULO { get; set; }
         public double TARIFAXMIN { get; set; }

@@ -1,13 +1,19 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla VENTAS.</summary>
+    [Table("VENTAS")]
     public class Ventas
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long IDVENTAS { get; set; }
         public string NROCOMPRA { get; set; }
-        public int? IDCLIENTE { get; set; }
+        [ForeignKey("Cliente")]
+        public virtual Cliente Cliente { get; set; }
         public DateTime FECHAVENTA { get; set; }
         public double? VALORACIONC { get; set; }
         public string CERRADO { get; set; }

@@ -1,10 +1,15 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla TURNO.</summary>
+    [Table("TURNO")]
     public class Turno
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int IDTURNO { get; set; }
         public string CODIGO_TURNO { get; set; }
         public string NOMBRE_TURNO { get; set; }

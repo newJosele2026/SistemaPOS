@@ -1,10 +1,15 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
-    /// <summary>Entidad de la tabla USUARIO.</summary>
+    // <summary>Entidad de la tabla USUARIO.</summary>
+    [Table("Usuario")]    /// <summary>Entidad de la tabla USUARIO.</summary>
     public class Usuario
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int IDUSUARIO { get; set; }
         public string NOMBRECOMPLETO { get; set; }
         public string USUARIO { get; set; }
@@ -13,6 +18,7 @@ namespace POSIxoraSoft.Model
         public string DESCRIPCION { get; set; }
         public bool BACTIVO { get; set; }
         public DateTime DTFECHACREACION { get; set; }
-        public int IDROL_ROL { get; set; }
+        [ForeignKey("IDROL_ROL")]
+        public virtual Rol Rol { get; set; }
     }
 }

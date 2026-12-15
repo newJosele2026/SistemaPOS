@@ -73,9 +73,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="config\DbConfig.cs" />
+    <Compile Include="mapper\RolMapper.cs" />
+    <Compile Include="DTO\RolDTO.cs" />
+    <Compile Include="email\email.cs" />
+    <Compile Include="repositories\LogAudiUsuarioRepository.cs" />
+    <Compile Include="repositories\UsuarioRepository.cs" />
+    <Compile Include="services\RolServices.cs" />
+    <Compile Include="thread\Thread.cs" />
+    <Compile Include="exception\Exception.cs" />
+    <Compile Include="loggin\loggin.cs" />
     <Compile Include="repositories\interface\IRolRepository.cs" />
     <Compile Include="model\POSIxoraSoftContext.cs" />
     <Compile Include="repositories\RolRepository.cs" />
+    <Compile Include="util\Util.cs" />
     <Compile Include="view\AdministrarCategoriaModelo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -168,6 +179,12 @@
     <Compile Include="view\SobreNosotros.Designer.cs">
       <DependentUpon>SobreNosotros.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="view\AdministrarMarca.resx">
+      <DependentUpon>AdministrarMarca.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="view\AdministrarRol.resx">
+      <DependentUpon>AdministrarRol.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="view\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
@@ -197,10 +214,7 @@
     <None Include="loggin\.gitkeep" />
     <None Include="services\.gitkeep" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="DTO\" />
-    <Folder Include="exception\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Compile Include="model\AsignacionTurno.cs" />
     <Compile Include="model\BitacoraProductos.cs" />

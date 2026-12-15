@@ -5,6 +5,7 @@ El objetivo principal de este proyecto es ofrecer un sistema POS que ayude a las
 
 Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .NET Framework 4.8 y Windows Forms, diseñado para optimizar, agilizar y automatizar la gestión operativa, tarifaria y administrativa de parqueaderos en Colombia con una capacidad de al menos 10 puestos. El sistema busca resolver la problemática de control manual en patios de estacionamiento, liquidación de tiempos y tarifas, cobro de servicios adicionales (custodia de cascos y venta de artículos), administración de convenios/mensualidades, cuadres de caja y copias de seguridad de datos, minimizando pérdidas económicas, demoras en el servicio y garantizando un control integral del negocio.
 
+Se realiza el desarrollo usando la arquitectura de capas
 ## Alcance, funciones y tareas pendientes
 - Debe permitir registrar otras ventas como por ejemplo registro de cascos y artículos.
 - Debe Permitir visualizar un patio de parqueadero y registrar la entrada y salida de vehículos.
@@ -36,30 +37,37 @@ Desarrollar e implementar un sistema de Punto de Venta (POS) de escritorio en .N
 
 ## Estructura
 ```
-  POSIxoraSoft/
+POSIxoraSoft/
 ├── POSIxoraSoft.slnx              → solución, 1 solo proyecto
 ├── POSIxoraSoft/
 │   ├── POSIxoraSoft.csproj        → .NET Framework 4.8, WinExe, AnyCPU (formato clásico, no SDK)
-│   ├── App.config                 → solo supportedRuntime v4.8
-│   ├── Program.cs                 → Main; arranca `HistorialVentas`
+│   ├── App.config                 → configuración de runtime y conexión Firebird (connectionStrings)
+│   ├── packages.config            → paquetes NuGet (formato clásico)
+│   ├── Program.cs                 → Main; punto de entrada WinForms (actual: `AdministrarRol`)
 │   ├── Properties/                → AssemblyInfo, Resources, Settings
-│   ├── view/                      → diseño de los diferentes WinForms que visualiza el usuario (código + .Designer.cs)
-│   ├── model/                     → Diseño de las diferentes interfaces que permita conectar a la bases de datos (.gitkeep)
-│   ├── services/                  → Logica de negocio (.gitkeep)
-│   ├── DTO/                       → Objeto simples para transferir informacion
-│   ├── repositories/              → logica sql
+│   ├── view/                      → WinForms (código + .Designer.cs + .resx)
+│   ├── model/                     → entidades POCO y contexto EF (`POSIxoraSoftContext`)
+│   ├── DTO/                       → objetos de transferencia (ej. `RolDTO.cs`)
+│   ├── mapper/                    → mapeos entre DTO y modelo
+│   ├── repositories/              → acceso a datos (ADO.NET / EF)
+│   │   └── interface/             → contratos de repositorio
+│   ├── services/                  → lógica de negocio
+│   ├── config/                    → configuración de BD (`DbConfig.cs`)
+│   ├── util/                      → utilidades comunes (`Util.cs`)
 │   ├── exception/                 → manejo de excepciones
-│	├── logging/                   → Configuración y utilidades de logging
-│	├── thread/                    → Configuración de las diferentes hilos y rutinas que necesarias dentro del programa
-│   └── email/                     → Configuración y utilidades de email
+│   ├── loggin/                    → logging (nombre actual en repo; pendiente normalizar a `logging/`)
+│   ├── thread/                    → hilos/rutinas
+│   └── email/                     → utilidades de correo
 ├── contexto/                      → contexto del proyecto
 │   ├── LLMS.txt                   → alcance y requerimientos
 │   └── Documentos/                → manuales, .docx, .sql, .drawio, diagramas ERD
-├── data/POS.fdb                   → base Firebird 5.0.4 (2.8 MB)
-├── test/insert ligeros.sql        → script DML de ejemplo (tabla ROL)
+├── data/
+│   └── POS.fdb                    → base Firebird 5.0.4
+├── test/
+│   └── insert ligeros.sql         → script DML de ejemplo (tabla ROL)
 ├── docker-compose.yml             → Firebird 5.0.4, puerto 3050, volumen ./data
-├── Screenshots/SS08.PNG           → aqui se coloca un ejemplo del diseño que va visualizar el usuario
-├── skill/                         → 3 skills instaladas para varios agentes
+├── Screenshots/                   → capturas de referencia UI
+├── skill/                         → skills instaladas para agentes
 ├── .agents/skills.json
 ├── AGENTS.md
 ├── README.md
@@ -85,8 +93,13 @@ Minimum disk space (64-bit) 	8 GB
 ## Evolución
 En caso de exito evolucionarlo .net core 3.1 para pasarlos a multiplataformas y no solo quedarse en Windows pero además. Debería permitir instalarse en Otras plataformas diferentes a windows como mac y las principales distribuciones de linux y tratar de mejorarlo para que funcione en negocios tipicos de Colombia.
 
+## limites en el desarrollo
+-Por algun motivo EntityFramework no acepta cualquier secuencia LINQ se crea co
+
 ## historico de comandos
 git branch -M main
 git remote add origin git@github.com:newJosele2026/SistemaPOS.git
 git push -u origin main
 Install-Package FirebirdSql.Data.FirebirdClient
+Install-Package EntityFramework
+Install-Package EntityFramework.Firebird

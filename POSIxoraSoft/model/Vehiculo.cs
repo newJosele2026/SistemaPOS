@@ -1,10 +1,15 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace POSIxoraSoft.Model
 {
     /// <summary>Entidad de la tabla VEHICULO.</summary>
+    [Table("VEHICULO")]
     public class Vehiculo
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long IDVEHICULO { get; set; }
         public string PLACA { get; set; }
         public string MODELO { get; set; }

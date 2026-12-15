@@ -15,7 +15,7 @@ namespace POSIxoraSoft.Model
         public string NOMBRE { get; set; }
 
         public string DESCRIPCION { get; set; }
-
+        [Column("BACTIVO")]
         public bool BACTIVO { get; set; }
 
         public DateTime DTFECHACREACION { get; set; }
